@@ -41,7 +41,7 @@ namespace YOBA {
 				continue;
 			}
 
-			if (_playableIndex < _sound->getPlayablesLength()) {
+			if (_playableIndex < _sound->getPlayables().size()) {
 				const auto playable = _sound->getPlayables()[_playableIndex];
 				
 				if (playable->isDelay()) {

@@ -1,6 +1,7 @@
 #pragma once
 
 #include <stdint.h>
+#include <span>
 
 namespace YOBA {
 	#pragma pack(push, 1)
@@ -68,32 +69,20 @@ namespace YOBA {
 
 	class Sound {
 		public:
-			constexpr Sound(const Playable* const* playables, const size_t playablesLength) : _playables(playables), _playablesLength(playablesLength) {
-			
+			constexpr Sound(const std::span<const Playable* const> playables) : _playables(playables) {
+
 			}
 			
-			constexpr Sound() : Sound(nullptr, 0) {
-			
+			constexpr Sound() : Sound(std::span<const Playable* const> {}) {
+
 			}
 			
-			const Playable* const* getPlayables() const {
+			std::span<const Playable* const> getPlayables() const {
 				return _playables;
 			}
-			
-			void setPlayables(const Playable** playables) {
-				_playables = playables;
-			}
-			
-			size_t getPlayablesLength() const {
-				return _playablesLength;
-			}
-			
-			void setPlayablesLength(const size_t playablesLength) {
-				_playablesLength = playablesLength;
-			}
+
 		
 		private:
-			const Playable* const* _playables;
-			size_t _playablesLength;
+			const std::span<const Playable* const> _playables;
 	};
 }
